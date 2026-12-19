@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kayan Store — كيان ستور</title>
+</head>
+<body style="margin:0;background:#fafafa;color:#141414;font-family:Tahoma,Arial,sans-serif;">
+
+  <!-- شريط علوي كلاسيك -->
+  <header style="position:sticky;top:0;z-index:999;background:#111111;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #d4af37;box-shadow:0 2px 10px rgba(0,0,0,0.2);">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="images/kayan-logo.png" alt="Kayan Store" onerror="this.style.display='none'" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #d4af37;" />
+      <span style="font-weight:bold;font-size:17px;color:#f3d27a;letter-spacing:0.4px;">Kayan Store</span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <a href="https://wa.me/201221664210?text=%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%E2%80%94%20Kayan%20Store" target="_blank" style="background:#16a34a;color:#fff;text-decoration:none;border-radius:8px;padding:8px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;">
+        <span>💬</span>
+        <span>الطلب والاستفسار</span>
+      </a>
+
+      <button onclick="openCartModal()" style="background:#d4af37;color:#111;border:0;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+        <span>🛒</span>
+        <span>السلة (<span id="cart-count">0</span>)</span>
+      </button>
+
+      <button onclick="openProfileModal()" style="background:#222;color:#f3d27a;border:1px solid #d4af37;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+        <span>👤</span>
+        <span>البروفايل</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1) الساعات -->
+  <section id="watches-section" style="padding:16px;background:#f5f5f5;margin-top:14px;">
+    <h2 style="margin:0 0 12px;font-size:19px;">قسم الساعات</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;">
+      <div style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/casio-box-bag.png" alt="ساعة كاسيو كوارتز" style="width:100%;height:200px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openKayanModal('casio')" />
+        <h3 style="margin:10px 0 6px;">ساعة كاسيو كوارتز</h3>
+        <p style="font-size:13px;color:#555;margin:0 0 8px;">تصميم مربع أنيق بالعلبة والشنطة.</p>
+        <div style="font-weight:bold;font-size:16px;color:#16a34a;margin-bottom:10px;">275 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="openKayanModal('casio')" style="padding:8px 12px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:13px;">عرض الأشكال (5)</button>
+          <button onclick="addToCart('ساعة كاسيو كوارتز', 275)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) البرفانات -->
+  <section id="perfumes-section" style="padding:16px;background:#f5f5f5;margin-top:14px;">
+    <h2 style="margin:0 0 12px;font-size:19px;">قسم البرفانات</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <button onclick="filterPerfume('all')" style="padding:8px 14px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;">الكل</button>
+      <button onclick="filterPerfume('women')" style="padding:8px 14px;border:0;border-radius:8px;background:#333;color:#fff;cursor:pointer;">حريمي</button>
+      <button onclick="filterPerfume('men')" style="padding:8px 14px;border:0;border-radius:8px;background:#333;color:#fff;cursor:pointer;">رجالي</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;">
+      <div class="perfume-card" data-gender="women" style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/perfume-shalis-man.jpg" alt="Shalis Man حريمي" style="width:100%;height:200px;object-fit:contain;border-radius:8px;background:#fff;" />
+        <h3 style="margin:10px 0 6px;">Shalis Man — حريمي</h3>
+        <div style="font-weight:bold;color:#16a34a;margin-bottom:10px;">375 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="addToCart('Shalis Man — حريمي', 375)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+          <a href="https://wa.me/201221664210?text=%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%3A%20Shalis%20Man%20-%20375%20%D8%AC%D9%86%D9%8A%D9%87" target="_blank" style="padding:8px 12px;background:#16a34a;color:#fff;text-decoration:none;border-radius:8px;font-size:13px;">💬 الطلب والاستفسار</a>
+        </div>
+      </div>
+
+      <div class="perfume-card" data-gender="women" style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/perfume-good-girl.jpg" alt="Good Girl Purple حريمي" style="width:100%;height:200px;object-fit:contain;border-radius:8px;background:#fff;" />
+        <h3 style="margin:10px 0 6px;">Good Girl Purple — حريمي</h3>
+        <div style="font-weight:bold;color:#16a34a;margin-bottom:10px;">375 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="addToCart('Good Girl Purple — حريمي', 375)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+          <a href="https://wa.me/201221664210?text=%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%3A%20Good%20Girl%20Purple%20-%20375%20%D8%AC%D9%86%D9%8A%D9%87" target="_blank" style="padding:8px 12px;background:#16a34a;color:#fff;text-decoration:none;border-radius:8px;font-size:13px;">💬 الطلب والاستفسار</a>
+        </div>
+      </div>
+
+      <div class="perfume-card" data-gender="men" style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/perfume-ultra-male.jpg" alt="Ultra Male رجالي" style="width:100%;height:200px;object-fit:contain;border-radius:8px;background:#fff;" />
+        <h3 style="margin:10px 0 6px;">Ultra Male — رجالي</h3>
+        <div style="font-weight:bold;color:#16a34a;margin-bottom:10px;">375 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="addToCart('Ultra Male — رجالي', 375)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+          <a href="https://wa.me/201221664210?text=%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%3A%20Ultra%20Male%20-%20375%20%D8%AC%D9%86%D9%8A%D9%87" target="_blank" style="padding:8px 12px;background:#16a34a;color:#fff;text-decoration:none;border-radius:8px;font-size:13px;">💬 الطلب والاستفسار</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) المحافظ -->
+  <section id="wallets-section" style="padding:16px;background:#f5f5f5;margin-top:14px;">
+    <h2 style="margin:0 0 12px;font-size:19px;">قسم المحافظ والشنط</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;">
+      <div style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/wallet-single-1.jpg" alt="سوستة واحدة" style="width:100%;height:200px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openKayanModal('wallet_single')" />
+        <h3 style="margin:10px 0 6px;">LHUNGGI سوستة واحدة</h3>
+        <div style="font-weight:bold;color:#16a34a;margin-bottom:10px;">295 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="openKayanModal('wallet_single')" style="padding:8px 12px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:13px;">عرض الأشكال (4)</button>
+          <button onclick="addToCart('LHUNGGI سوستة واحدة', 295)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/wallet-double-1.jpg" alt="اتنين سوستة" style="width:100%;height:200px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openKayanModal('wallet_double')" />
+        <h3 style="margin:10px 0 6px;">LHUNGGI اتنين سوستة</h3>
+        <div style="font-weight:bold;color:#16a34a;margin-bottom:10px;">295 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="openKayanModal('wallet_double')" style="padding:8px 12px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:13px;">عرض الأشكال (4)</button>
+          <button onclick="addToCart('LHUNGGI اتنين سوستة', 295)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) الشرابات -->
+  <section id="socks-section" style="padding:16px;background:#f5f5f5;margin-top:14px;">
+    <h2 style="margin:0 0 12px;font-size:19px;">قسم الشرابات</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;">
+      <div style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/sock-single-1.jpg" alt="قطعة واحدة" style="width:100%;height:200px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openKayanModal('sock_single')" />
+        <h3 style="margin:10px 0 6px;">كولون / شراب أطفال (قطعة)</h3>
+        <div style="font-weight:bold;color:#16a34a;margin-bottom:10px;">129 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="openKayanModal('sock_single')" style="padding:8px 12px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:13px;">عرض الألوان (5)</button>
+          <button onclick="addToCart('كولون / شراب أطفال (قطعة)', 129)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/sock-pack5-1.jpg" alt="5 قطع" style="width:100%;height:200px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openKayanModal('sock_pack5')" />
+        <h3 style="margin:10px 0 6px;">طقم شرابات أطفال (5 قطع)</h3>
+        <div style="font-weight:bold;color:#16a34a;margin-bottom:10px;">129 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="openKayanModal('sock_pack5')" style="padding:8px 12px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:13px;">عرض الأشكال (5)</button>
+          <button onclick="addToCart('طقم شرابات أطفال (5 قطع)', 129)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) الإكسسوارات -->
+  <section id="accessories-section" style="padding:16px;background:#f5f5f5;margin-top:14px;">
+    <h2 style="margin:0 0 12px;font-size:19px;">قسم الإكسسوارات</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;">
+      <div style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/acc-set1-1.jpg" alt="طقم 1" style="width:100%;height:200px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openKayanModal('acc_set1')" />
+        <h3 style="margin:10px 0 6px;">طقم إكسسوار ذهبي بفصوص</h3>
+        <div style="font-weight:bold;color:#16a34a;margin-bottom:10px;">350 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="openKayanModal('acc_set1')" style="padding:8px 12px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:13px;">عرض الصور (5)</button>
+          <button onclick="addToCart('طقم إكسسوار ذهبي بفصوص', 350)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+        <img src="images/acc-set2-1.jpg" alt="طقم 2" style="width:100%;height:200px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openKayanModal('acc_set2')" />
+        <h3 style="margin:10px 0 6px;">طقم سلسلة دورين بدلاية</h3>
+        <div style="font-weight:bold;color:#16a34a;margin-bottom:10px;">350 جنيه</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button onclick="openKayanModal('acc_set2')" style="padding:8px 12px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:13px;">عرض الصور (3)</button>
+          <button onclick="addToCart('طقم سلسلة دورين بدلاية', 350)" style="padding:8px 12px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;font-size:13px;">إضافة للسلة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) إكسسوار موبايلات -->
+  <section id="mobile-section" style="padding:16px;background:#f5f5f5;margin-top:14px;margin-bottom:24px;">
+    <h2 style="margin:0 0 12px;font-size:19px;">قسم إكسسوار الموبايلات</h2>
+    <div style="background:#fff;border-radius:12px;padding:18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);border-top:3px solid #d4af37;">
+      <p style="margin:0 0 12px;color:#555;font-size:14px;">جاهز لإضافة منتجات إكسسوار الموبايلات، أو ابدأ الطلب والاستفسار مباشرة.</p>
+      <a href="https://wa.me/201221664210?text=%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%E2%80%94%20%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%E2%80%94%20Kayan%20Store" target="_blank" style="display:inline-block;padding:9px 16px;background:#16a34a;color:#fff;text-decoration:none;border-radius:8px;">💬 الطلب والاستفسار</a>
+    </div>
+  </section>
+
+  <!-- نافذة البروفايل -->
+  <div id="profile-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:10000;padding:16px;align-items:center;justify-content:center;">
+    <div style="background:#fff;max-width:460px;width:100%;border-radius:16px;padding:20px;text-align:right;position:relative;border:2px solid #d4af37;">
+      <button onclick="closeProfileModal()" style="position:absolute;top:12px;left:12px;border:0;background:#eee;border-radius:8px;padding:5px 10px;cursor:pointer;">إغلاق</button>
+
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <img src="images/kayan-logo.png" alt="Kayan Store" onerror="this.style.display='none';document.getElementById('profile-logo-fallback').style.display='flex';" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #d4af37;background:#111;" />
+        <div id="profile-logo-fallback" style="display:none;width:64px;height:64px;border-radius:50%;background:#111;color:#f3d27a;align-items:center;justify-content:center;font-weight:bold;font-size:22px;border:2px solid #d4af37;">K</div>
+        <div>
+          <h3 style="margin:0 0 4px;font-size:19px;">Kayan Store</h3>
+          <div style="font-size:12px;color:#555;">ساعات، برفانات، محافظ، شرابات، إكسسوارات، وموبايلات</div>
+        </div>
+      </div>
+
+      <!-- زراير الأقسام -->
+      <div style="font-size:12px;color:#666;margin-bottom:6px;">الأقسام:</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;">
+        <button onclick="goToSection('watches-section')" style="padding:7px 11px;border:0;border-radius:8px;background:#111;color:#f3d27a;cursor:pointer;font-size:12px;">الساعات</button>
+        <button onclick="goToSection('perfumes-section')" style="padding:7px 11px;border:0;border-radius:8px;background:#111;color:#f3d27a;cursor:pointer;font-size:12px;">البرفانات</button>
+        <button onclick="goToSection('wallets-section')" style="padding:7px 11px;border:0;border-radius:8px;background:#111;color:#f3d27a;cursor:pointer;font-size:12px;">المحافظ</button>
+        <button onclick="goToSection('socks-section')" style="padding:7px 11px;border:0;border-radius:8px;background:#111;color:#f3d27a;cursor:pointer;font-size:12px;">الشرابات</button>
+        <button onclick="goToSection('accessories-section')" style="padding:7px 11px;border:0;border-radius:8px;background:#111;color:#f3d27a;cursor:pointer;font-size:12px;">الإكسسوارات</button>
+        <button onclick="goToSection('mobile-section')" style="padding:7px 11px;border:0;border-radius:8px;background:#111;color:#f3d27a;cursor:pointer;font-size:12px;">إكسسوار موبايلات</button>
+      </div>
+
+      <!-- زراير مستقبلية جاهزة -->
+      <div style="font-size:12px;color:#666;margin-bottom:6px;">أقسام قادمة:</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;">
+        <button onclick="showToast('قسم العروض قيد التجهيز')" style="padding:6px 10px;border:1px solid #d4af37;border-radius:8px;background:#fff;color:#111;cursor:pointer;font-size:12px;">عروض</button>
+        <button onclick="showToast('قسم الأكثر مبيعاً قيد التجهيز')" style="padding:6px 10px;border:1px solid #d4af37;border-radius:8px;background:#fff;color:#111;cursor:pointer;font-size:12px;">الأكثر مبيعاً</button>
+        <button onclick="showToast('قسم جديد قيد التجهيز')" style="padding:6px 10px;border:1px solid #d4af37;border-radius:8px;background:#fff;color:#111;cursor:pointer;font-size:12px;">جديد</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="https://wa.me/201221664210?text=%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%E2%80%94%20Kayan%20Store" target="_blank" style="flex:1;text-align:center;padding:10px 12px;background:#16a34a;color:#fff;text-decoration:none;border-radius:8px;font-size:13px;">💬 الطلب والاستفسار</a>
+        <a href="tel:01221664210" style="padding:10px 12px;background:#111;color:#fff;text-decoration:none;border-radius:8px;font-size:13px;">اتصال</a>
+        <button onclick="copyWaNumber()" style="padding:10px 12px;border:0;background:#e5e7eb;color:#111;border-radius:8px;cursor:pointer;font-size:13px;">نسخ الرقم</button>
+      </div>
+      <div id="copy-msg" style="font-size:12px;color:#16a34a;margin-top:8px;min-height:18px;"></div>
+    </div>
+  </div>
+
+  <!-- نافذة السلة -->
+  <div id="cart-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:10001;padding:16px;align-items:center;justify-content:center;">
+    <div style="background:#fff;max-width:460px;width:100%;border-radius:16px;padding:20px;text-align:right;position:relative;border:2px solid #d4af37;">
+      <button onclick="closeCartModal()" style="position:absolute;top:12px;left:12px;border:0;background:#eee;border-radius:8px;padding:5px 10px;cursor:pointer;">إغلاق</button>
+      <h3 style="margin:0 0 12px;">🛒 سلة الطلبات</h3>
+      <div id="cart-items" style="max-height:260px;overflow:auto;margin-bottom:12px;"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:15px;padding:10px 0;border-top:1px solid #eee;margin-bottom:12px;">
+        <span>الإجمالي:</span>
+        <span id="cart-total">0 جنيه</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a id="cart-wa-link" target="_blank" style="flex:1;text-align:center;padding:10px 14px;background:#16a34a;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;">💬 إرسال الطلب الكامل</a>
+        <button onclick="clearCart()" style="padding:10px 14px;border:0;background:#fee2e2;color:#991b1b;border-radius:8px;cursor:pointer;">تفريغ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة المعاينة -->
+  <div id="kayan-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;padding:16px;align-items:center;justify-content:center;">
+    <div style="background:#fff;max-width:430px;width:100%;border-radius:14px;padding:16px;text-align:center;position:relative;border:2px solid #d4af37;">
+      <button onclick="closeKayanModal()" style="position:absolute;top:10px;left:10px;border:0;background:#eee;border-radius:8px;padding:4px 10px;cursor:pointer;">إغلاق</button>
+      <h3 id="kayan-modal-title" style="margin:0 0 10px;"></h3>
+      <img id="kayan-modal-img" src="" alt="معاينة" style="width:100%;height:240px;object-fit:cover;border-radius:10px;margin-bottom:10px;" />
+      <div id="kayan-modal-thumbs" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;"></div>
+      <div id="kayan-modal-label" style="font-size:13px;font-weight:bold;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button id="kayan-modal-add" style="padding:9px 14px;border:0;border-radius:8px;background:#d4af37;color:#111;font-weight:bold;cursor:pointer;">إضافة للسلة</button>
+        <a id="kayan-modal-wa" target="_blank" style="padding:9px 14px;background:#16a34a;color:#fff;text-decoration:none;border-radius:8px;">💬 الطلب والاستفسار</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار صغير -->
+  <div id="toast-msg" style="display:none;position:fixed;bottom:18px;right:18px;background:#111;color:#f3d27a;border:1px solid #d4af37;padding:10px 14px;border-radius:10px;z-index:10002;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,0.25);"></div>
+
+  <script>
+    const WA_NUMBER = '201221664210';
+    let cart = [];
+
+    const kayanCatalog = {
+      casio: { title: 'ساعة كاسيو كوارتز', price: 275, items: [
+        { name: 'بوكس وشنطة', src: 'images/casio-box-bag.png' },
+        { name: 'أسود', src: 'images/casio-black.jpg' },
+        { name: 'فضي أزرق', src: 'images/casio-silver-blue.jpg' },
+        { name: 'فضي أسود', src: 'images/casio-silver-black.jpg' },
+        { name: 'فضي سيلفر', src: 'images/casio-silver.jpg' }
+      ]},
+      wallet_single: { title: 'LHUNGGI سوستة واحدة', price: 295, items: [
+        { name: '1', src: 'images/wallet-single-1.jpg' }, { name: '2', src: 'images/wallet-single-2.jpg' },
+        { name: '3', src: 'images/wallet-single-3.jpg' }, { name: '4', src: 'images/wallet-single-4.jpg' }
+      ]},
+      wallet_double: { title: 'LHUNGGI اتنين سوستة', price: 295, items: [
+        { name: '1', src: 'images/wallet-double-1.jpg' }, { name: '2', src: 'images/wallet-double-2.jpg' },
+        { name: '3', src: 'images/wallet-double-3.jpg' }, { name: '4', src: 'images/wallet-double-4.jpg' }
+      ]},
+      sock_single: { title: 'كولون / شراب أطفال (قطعة)', price: 129, items: [
+        { name: '1', src: 'images/sock-single-1.jpg' }, { name: '2', src: 'images/sock-single-2.jpg' },
+        { name: '3', src: 'images/sock-single-3.jpg' }, { name: '4', src: 'images/sock-single-4.jpg' },
+        { name: '5', src: 'images/sock-single-5.jpg' }
+      ]},
+      sock_pack5: { title: 'طقم شرابات أطفال (5 قطع)', price: 129, items: [
+        { name: '1', src: 'images/sock-pack5-1.jpg' }, { name: '2', src: 'images/sock-pack5-2.jpg' },
+        { name: '3', src: 'images/sock-pack5-3.jpg' }, { name: '4', src: 'images/sock-pack5-4.jpg' },
+        { name: '5', src: 'images/sock-pack5-5.jpg' }
+      ]},
+      acc_set1: { title: 'طقم إكسسوار ذهبي بفصوص', price: 350, items: [
+        { name: '1', src: 'images/acc-set1-1.jpg' }, { name: '2', src: 'images/acc-set1-2.jpg' },
+        { name: '3', src: 'images/acc-set1-3.jpg' }, { name: '4', src: 'images/acc-set1-4.jpg' },
+        { name: '5', src: 'images/acc-set1-5.jpg' }
+      ]},
+      acc_set2: { title: 'طقم سلسلة دورين بدلاية', price: 350, items: [
+        { name: '1', src: 'images/acc-set2-1.jpg' }, { name: '2', src: 'images/acc-set2-2.jpg' },
+        { name: '3', src: 'images/acc-set2-3.jpg' }
+      ]}
+    };
+
+    let activeKayanKey = 'casio';
+    let activeItemName = '';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast-msg');
+      t.innerText = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function addToCart(name, price) {
+      const found = cart.find(item => item.name === name);
+      if (found) found.qty += 1;
+      else cart.push({ name, price, qty: 1 });
+      renderCart();
+      showToast('تمت الإضافة للسلة: ' + name);
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      document.getElementById('cart-count').innerText = totalQty;
+      document.getElementById('cart-total').innerText = totalPrice + ' جنيه';
+
+      const box = document.getElementById('cart-items');
+      if (!cart.length) {
+        box.innerHTML = '<div style="color:#666;text-align:center;padding:16px;">السلة فاضية — أضف منتجات من الأقسام.</div>';
+        document.getElementById('cart-wa-link').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('الطلب والاستفسار — Kayan Store')}`;
+        return;
+      }
+
+      box.innerHTML = cart.map((item, idx) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f0f0f0;">
+          <div style="font-size:13px;">
+            <div style="font-weight:bold;">${item.name}</div>
+            <div style="color:#16a34a;">${item.price} جنيه</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button onclick="changeQty(${idx}, -1)" style="width:26px;height:26px;border:0;border-radius:6px;background:#eee;cursor:pointer;">-</button>
+            <span style="min-width:18px;text-align:center;font-weight:bold;">${item.qty}</span>
+            <button onclick="changeQty(${idx}, 1)" style="width:26px;height:26px;border:0;border-radius:6px;background:#111;color:#fff;cursor:pointer;">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const lines = cart.map(i => `- ${i.name} × ${i.qty} (${i.price * i.qty} جنيه)`);
+      const text = `الطلب والاستفسار — Kayan Store:\n${lines.join('\n')}\nالإجمالي: ${totalPrice} جنيه`;
+      document.getElementById('cart-wa-link').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function openCartModal() { renderCart(); document.getElementById('cart-modal').style.display = 'flex'; }
+    function closeCartModal() { document.getElementById('cart-modal').style.display = 'none'; }
+
+    function openProfileModal() {
+      document.getElementById('copy-msg').innerText = '';
+      document.getElementById('profile-modal').style.display = 'flex';
+    }
+    function closeProfileModal() { document.getElementById('profile-modal').style.display = 'none'; }
+    function goToSection(id) {
+      closeProfileModal();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    function copyWaNumber() {
+      navigator.clipboard?.writeText('01221664210').then(() => {
+        document.getElementById('copy-msg').innerText = 'تم نسخ الرقم 01221664210';
+      }).catch(() => {
+        document.getElementById('copy-msg').innerText = '01221664210';
+      });
+    }
+    function filterPerfume(g) {
+      document.querySelectorAll('.perfume-card').forEach(c => c.style.display = (g === 'all' || c.dataset.gender === g) ? 'block' : 'none');
+    }
+    function selectKayanItem(i) {
+      const e = kayanCatalog[activeKayanKey], it = e.items[i];
+      activeItemName = it.name;
+      document.getElementById('kayan-modal-img').src = it.src;
+      document.getElementById('kayan-modal-label').innerText = it.name;
+      document.getElementById('kayan-modal-add').onclick = () => addToCart(`${e.title} (${it.name})`, e.price);
+      document.getElementById('kayan-modal-wa').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`الطلب والاستفسار: ${e.title} - ${it.name} - ${e.price} جنيه`)}`;
+    }
+    function openKayanModal(k) {
+      activeKayanKey = k;
+      const e = kayanCatalog[k];
+      document.getElementById('kayan-modal-title').innerText = `${e.title} (${e.price} جنيه)`;
+      document.getElementById('kayan-modal-thumbs').innerHTML = e.items.map((it, i) => `<img src="${it.src}" onclick="selectKayanItem(${i})" style="width:54px;height:54px;object-fit:cover;border-radius:6px;cursor:pointer;border:1px solid #ccc;" />`).join('');
+      selectKayanItem(0);
+      document.getElementById('kayan-modal').style.display = 'flex';
+    }
+    function closeKayanModal() { document.getElementById('kayan-modal').style.display = 'none'; }
+
+    renderCart();
+  </script>
+</body>
+</html>
